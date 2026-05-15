@@ -17,7 +17,11 @@ def load_config(config_path):
 
 global_config = load_config('./config/global_cfg.yaml')
 
-Device.DEFAULT = global_config['DEVICE']
+device_default = Device.DEFAULT
+if config['DEVICE'] != "Default":
+    Device.DEFAULT = global_config['DEVICE']
+
+# Device.DEFAULT = global_config['DEVICE']
 
 use_multiprocessing = global_config['MULTIPROCESSING']['ENABLED']
 

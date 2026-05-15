@@ -31,7 +31,11 @@ def load_config(config_path):
 
 global_config = load_config('./config/global_cfg.yaml')
 
-Device.DEFAULT = global_config['DEVICE']
+# Device.DEFAULT = global_config['DEVICE']
+
+device_default = Device.DEFAULT
+if config['DEVICE'] != "Default":
+    Device.DEFAULT = global_config['DEVICE']
 
 predict_batch_size = global_config['PREDICTION']['BATCH_SIZE']
 
